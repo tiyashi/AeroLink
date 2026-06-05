@@ -1,0 +1,31 @@
+{
+  "name": "aerolink",
+  "version": "1.0.0",
+  "description": "AeroLink Airline Systems Platform - Cloud-native microservices architecture",
+  "private": true,
+  "workspaces": [
+    "services/*",
+    "api-gateway"
+  ],
+  "scripts": {
+    "start:auth": "npm start --workspace=services/auth-service",
+    "start:booking": "npm start --workspace=services/booking-service",
+    "start:checkin": "npm start --workspace=services/checkin-service",
+    "start:baggage": "npm start --workspace=services/baggage-service",
+    "start:flight-ops": "npm start --workspace=services/flight-ops-service",
+    "start:payment": "npm start --workspace=services/payment-service",
+    "start:gateway": "npm start --workspace=api-gateway",
+    "start:all": "concurrently \"npm run start:auth\" \"npm run start:booking\" \"npm run start:checkin\" \"npm run start:baggage\" \"npm run start:flight-ops\" \"npm run start:payment\" \"npm run start:gateway\"",
+    "install:all": "npm install --workspaces",
+    "test:integration": "jest --config integration-tests/jest.integration.config.js --runInBand --forceExit"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-cloudwatch": "^3.1061.0",
+    "@aws-sdk/client-cloudwatch-logs": "^3.1061.0",
+    "@aws-sdk/client-dynamodb": "^3.1057.0",
+    "@aws-sdk/lib-dynamodb": "^3.1057.0",
+    "bcryptjs": "^3.0.3",
+    "concurrently": "^8.2.2",
+    "jest": "^30.4.2"
+  }
+}

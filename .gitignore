@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+*.env
+dist/
+*.log
+.DS_Store
+coverage/
+.aws/
+aws-credentials*
+credentials.json
+secrets.json
+k6.zip
+k6-bin/
+performance-tests/*-results.json

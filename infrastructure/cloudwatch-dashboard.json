@@ -1,0 +1,95 @@
+{
+  "widgets": [
+    {
+      "type": "text",
+      "x": 0, "y": 0, "width": 24, "height": 1,
+      "properties": {
+        "markdown": "# AeroLink Microservices Dashboard\nReal-time monitoring of all AeroLink platform services"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0, "y": 1, "width": 8, "height": 6,
+      "properties": {
+        "title": "Request Count — All Services",
+        "view": "timeSeries",
+        "metrics": [
+          ["AeroLink/Microservices", "RequestCount", "ServiceName", "api-gateway"],
+          ["AeroLink/Microservices", "RequestCount", "ServiceName", "auth-service"],
+          ["AeroLink/Microservices", "RequestCount", "ServiceName", "booking-service"],
+          ["AeroLink/Microservices", "RequestCount", "ServiceName", "checkin-service"],
+          ["AeroLink/Microservices", "RequestCount", "ServiceName", "baggage-service"],
+          ["AeroLink/Microservices", "RequestCount", "ServiceName", "flight-ops-service"],
+          ["AeroLink/Microservices", "RequestCount", "ServiceName", "payment-service"]
+        ],
+        "period": 60,
+        "stat": "Sum",
+        "region": "us-east-1"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8, "y": 1, "width": 8, "height": 6,
+      "properties": {
+        "title": "Latency (ms) — All Services",
+        "view": "timeSeries",
+        "metrics": [
+          ["AeroLink/Microservices", "Latency", "ServiceName", "api-gateway"],
+          ["AeroLink/Microservices", "Latency", "ServiceName", "auth-service"],
+          ["AeroLink/Microservices", "Latency", "ServiceName", "booking-service"],
+          ["AeroLink/Microservices", "Latency", "ServiceName", "payment-service"]
+        ],
+        "period": 60,
+        "stat": "Average",
+        "region": "us-east-1"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16, "y": 1, "width": 8, "height": 6,
+      "properties": {
+        "title": "Error Count — All Services",
+        "view": "timeSeries",
+        "metrics": [
+          ["AeroLink/Microservices", "ErrorCount", "ServiceName", "api-gateway"],
+          ["AeroLink/Microservices", "ErrorCount", "ServiceName", "auth-service"],
+          ["AeroLink/Microservices", "ErrorCount", "ServiceName", "booking-service"],
+          ["AeroLink/Microservices", "ErrorCount", "ServiceName", "payment-service"]
+        ],
+        "period": 60,
+        "stat": "Sum",
+        "region": "us-east-1"
+      }
+    },
+    {
+      "type": "log",
+      "x": 0, "y": 7, "width": 24, "height": 6,
+      "properties": {
+        "title": "Live Service Logs",
+        "query": "SOURCE '/aerolink/microservices' | fields @timestamp, service, level, message, statusCode, latencyMs\n| sort @timestamp desc\n| limit 50",
+        "region": "us-east-1",
+        "view": "table"
+      }
+    },
+    {
+      "type": "log",
+      "x": 0, "y": 13, "width": 12, "height": 6,
+      "properties": {
+        "title": "Error Logs Only",
+        "query": "SOURCE '/aerolink/microservices' | fields @timestamp, service, message, statusCode\n| filter level = 'error'\n| sort @timestamp desc\n| limit 25",
+        "region": "us-east-1",
+        "view": "table"
+      }
+    },
+    {
+      "type": "log",
+      "x": 12, "y": 13, "width": 12, "height": 6,
+      "properties": {
+        "title": "Slow Requests (>1000ms)",
+        "query": "SOURCE '/aerolink/microservices' | fields @timestamp, service, method, path, latencyMs\n| filter latencyMs > 1000\n| sort latencyMs desc\n| limit 25",
+        "region": "us-east-1",
+        "view": "table"
+      }
+    }
+  ]
+}

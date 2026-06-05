@@ -1,0 +1,8 @@
+[
+  {
+    "EventBusName": "aerolink-events",
+    "Source": "aerolink.booking-service",
+    "DetailType": "booking.created",
+    "Detail": "{\"bookingId\":\"TEST-999\",\"flightId\":\"FL-001\",\"userId\":\"usr-test\",\"_eventType\":\"booking.created\",\"_publishedAt\":\"2026-05-30T13:00:00Z\"}"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "@aerolink/shared-events",
+  "version": "1.0.0",
+  "description": "Shared EventBridge/SQS publisher and consumer for AeroLink",
+  "private": true,
+  "dependencies": {
+    "@aws-sdk/client-eventbridge": "^3.0.0",
+    "@aws-sdk/client-sqs": "^3.0.0"
+  }
+}
